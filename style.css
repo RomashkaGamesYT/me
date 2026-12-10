@@ -178,3 +178,10 @@ header .menu-toggle{display:none}
  body:not(.subpage) .hero-inner{height:calc(100svh - 60px);min-height:410px;padding-top:36px}
 }
 @media(prefers-reduced-motion:reduce){.nav-drawer,header nav .primary-button,header .menu-toggle,header nav .primary-button::before,header .menu-toggle::before{transition:none!important;transform:none!important}}
+
+/* Editorial scroll details: lightweight, reversible, no blur or extra UI. */
+.editorial-enabled .editorial-motion{translate:var(--editorial-x,0px) var(--editorial-y,0px);opacity:var(--editorial-alpha,1)}
+.editorial-enabled .editorial-rule{position:relative}
+.editorial-enabled .editorial-rule::after{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);opacity:.25;transform:scaleX(var(--rule-progress,0));transform-origin:left center;pointer-events:none}
+.editorial-enabled .price-row.editorial-rule::after{top:auto;bottom:-1px}
+@media(prefers-reduced-motion:reduce){.editorial-enabled .editorial-motion{translate:none!important;opacity:1!important}.editorial-enabled .editorial-rule::after{display:none}}
